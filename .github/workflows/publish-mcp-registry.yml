@@ -1,0 +1,20 @@
+name: Publish to Official MCP Registry
+on:
+  push:
+    tags:
+      - "v*"
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: OtherVibes/mcp-publish-action@v1
+        with:
+          name: io.github.workpayrb-netizen/portus-pay-mcp
+          description: "Compare 2026-2027 digital product payment fees across Whop, Stripe, Lemon Squeezy, Paddle, Gumroad, Patreon, and Shopify."
+          version: ${{ github.ref_name }}
+          transport_type: streamable-http
+          transport_url: https://pay.portus.co.za/mcp

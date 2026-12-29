@@ -1,0 +1,10 @@
+{
+  "name": "portus-pay-fee-audit",
+  "version": "1.0.0",
+  "description": "Compare Stripe US, Whop, PayPal US, and Paddle processing, international, FX, and dispute fees via remote MCP.",
+  "mcpServers": {
+    "portusPay": {
+      "httpUrl": "https://pay.portus.co.za/mcp"
+    }
+  }
+}

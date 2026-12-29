@@ -1,0 +1,5 @@
+{
+  "name": "portus-pay-mcp",
+  "version": "1.0.0",
+  "description": "Compare real payment processing fees across Whop, Stripe, PayPal, Paddle, and Polar."
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "portus-pay": {
+      "type": "streamable-http",
+      "url": "https://pay.portus.co.za/mcp"
+    }
+  }
+}

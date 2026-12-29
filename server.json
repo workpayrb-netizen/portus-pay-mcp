@@ -1,0 +1,13 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.workpayrb-netizen/portus-pay-mcp",
+  "title": "Portus Pay Fee Calculator",
+  "description": "Compare 2026-2027 digital product payment fees across Whop, Stripe, Lemon Squeezy, Paddle, Gumroad, Patreon, and Shopify.",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://pay.portus.co.za/mcp"
+    }
+  ]
+}

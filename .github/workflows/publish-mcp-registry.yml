@@ -12,10 +12,18 @@ jobs:
       id-token: write
     steps:
       - uses: actions/checkout@v4
-      - name: Install official mcp-publisher CLI
+      - name: Install latest official mcp-publisher CLI
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/download/v1.0.0/mcp-publisher_1.0.0_linux_amd64.tar.gz" | tar -xz
+          ASSET_URL=$(curl -fsSL -H "Authorization: Bearer ${GH_TOKEN}" \
+            "https://api.github.com/repos/modelcontextprotocol/registry/releases/latest" \
+            | jq -r '.assets[] | select(.name | test("linux_amd64\\.tar\\.gz$")) | .browser_download_url' | head -n1)
+          echo "Downloading: ${ASSET_URL}"
+          test -n "${ASSET_URL}" || { echo "No linux_amd64.tar.gz asset found in latest release"; exit 1; }
+          curl -fsSL "${ASSET_URL}" | tar -xz
           chmod +x ./mcp-publisher
+          ./mcp-publisher --version || true
       - name: Login via GitHub OIDC
         run: ./mcp-publisher login github-oidc
       - name: Publish server.json

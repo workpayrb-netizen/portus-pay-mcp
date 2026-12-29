@@ -1,0 +1,68 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Portus Pay Fee Calculator API",
+    "version": "1.0.0",
+    "description": "Compare payment processing fees across Whop, Stripe, PayPal, Paddle, and Polar."
+  },
+  "servers": [{ "url": "https://pay.portus.co.za" }],
+  "paths": {
+    "/api/calc": {
+      "post": {
+        "operationId": "comparePaymentFees",
+        "summary": "Compare monthly payment fees without email capture",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "monthly_volume_usd": { "type": "number", "default": 25000 },
+                  "average_ticket_usd": { "type": "number", "default": 100 },
+                  "international_share": { "type": "number", "default": 0.3 },
+                  "fx_share": { "type": "number", "default": 0.15 },
+                  "subscriptions": { "type": "boolean", "default": true },
+                  "tax_mode": { "type": "string", "enum": ["none", "collect", "remit"], "default": "remit" },
+                  "include_whop_fraud_fees": { "type": "boolean", "default": true }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Fee comparison across 5 processors" }
+        }
+      }
+    },
+    "/api/audit": {
+      "post": {
+        "operationId": "sendFeeAudit",
+        "summary": "Calculate fee comparison and email report to user",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["email"],
+                "properties": {
+                  "email": { "type": "string", "format": "email" },
+                  "monthly_volume_usd": { "type": "number" },
+                  "average_ticket_usd": { "type": "number" },
+                  "international_share": { "type": "number" },
+                  "fx_share": { "type": "number" },
+                  "subscriptions": { "type": "boolean" },
+                  "tax_mode": { "type": "string", "enum": ["none", "collect", "remit"] }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Audit calculated and lead queued" }
+        }
+      }
+    }
+  }
+}

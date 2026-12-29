@@ -1,5 +1,6 @@
 name: Publish to Official MCP Registry
 on:
+  workflow_dispatch:
   push:
     tags:
       - "v*"
@@ -11,10 +12,11 @@ jobs:
       id-token: write
     steps:
       - uses: actions/checkout@v4
-      - uses: OtherVibes/mcp-publish-action@v1
-        with:
-          name: io.github.workpayrb-netizen/portus-pay-mcp
-          description: "Compare 2026-2027 digital product payment fees across Whop, Stripe, Lemon Squeezy, Paddle, Gumroad, Patreon, and Shopify."
-          version: ${{ github.ref_name }}
-          transport_type: streamable-http
-          transport_url: https://pay.portus.co.za/mcp
+      - name: Install official mcp-publisher CLI
+        run: |
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/download/v1.0.0/mcp-publisher_1.0.0_linux_amd64.tar.gz" | tar -xz
+          chmod +x ./mcp-publisher
+      - name: Login via GitHub OIDC
+        run: ./mcp-publisher login github-oidc
+      - name: Publish server.json
+        run: ./mcp-publisher publish
